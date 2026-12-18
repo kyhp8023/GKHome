@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101722">
+<title>그랑 콜레오스 홈</title>
+<style>
+:root{--bg:#0b111b;--panel:#151f2d;--panel2:#1b293a;--line:#29384b;--blue:#4aa3ff;--text:#f3f7fc;--muted:#9cabbc}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -15%,#233d5b 0,#101a29 42%,var(--bg) 78%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;min-height:100vh}
+main{max-width:1180px;margin:auto;padding:clamp(16px,3vw,34px);display:flex;flex-direction:column;gap:clamp(14px,2vw,22px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-size:clamp(17px,2vw,24px);font-weight:800;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.18em;margin-top:4px}
+.status{color:var(--muted);font-size:13px;text-align:right}
+.hero{display:flex;justify-content:space-between;align-items:end;background:linear-gradient(115deg,rgba(35,59,85,.9),rgba(21,31,45,.92));border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);min-height:145px}
+.time{font-size:clamp(46px,8vw,82px);font-weight:750;line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums}.date{color:#c2d0df;margin-top:12px;font-size:clamp(14px,2vw,18px)}
+.weather{color:#dceaff;text-align:right;font-size:14px;line-height:1.7}.weather strong{display:block;font-size:18px}
+.section-title{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.08em;margin:4px 2px}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.app{min-height:clamp(112px,15vw,168px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,var(--panel2),var(--panel));color:var(--text);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 10px 26px #0002;transition:transform .15s,border-color .15s}
+.app:active{transform:scale(.97);border-color:var(--blue)}
+.ico{width:clamp(42px,5vw,58px);height:clamp(42px,5vw,58px);border-radius:17px;display:grid;place-items:center;background:#243c57;color:#8bc5ff;font-size:clamp(22px,3vw,30px);font-weight:800}
+.app span:last-child{font-size:clamp(14px,1.8vw,18px);font-weight:700}
+.app.primary{background:linear-gradient(145deg,#1d4c78,#17304b);border-color:#32638f}.app.primary .ico{background:#2e79b8;color:white}
+.bottom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.small{min-height:72px;background:#111c29;border:1px solid var(--line);border-radius:16px;color:#d9e5f2;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;font-weight:650}
+.small b{font-size:20px;color:#82bdff}
+footer{display:flex;justify-content:space-between;gap:12px;color:#718297;font-size:11px;padding:2px 4px}
+@media(max-width:620px){.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bottom{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:center}.weather{font-size:12px}.status{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">GRAND KOLEOS<small>나만의 차량 홈 화면</small></div>
+ <div class="status">안전한 운전을 위한<br>간편 바로가기</div>
+</header>
+<section class="hero">
+ <div><div class="time" id="clock">--:--</div><div class="date" id="date">날짜를 불러오는 중</div></div>
+ <div class="weather"><strong>오늘의 날씨</strong><span>날씨 확인하기 ↗</span></div>
+</section>
+<div class="section-title">자주 사용하는 기능</div>
+<section class="apps">
+ <a class="app primary" href="tmap://search?name=주변"><div class="ico">➤</div><span>티맵 내비게이션</span></a>
+ <a class="app" href="https://music.youtube.com/"><div class="ico">♫</div><span>유튜브 뮤직</span></a>
+ <a class="app" href="https://www.youtube.com/"><div class="ico">▶</div><span>유튜브</span></a>
+ <a class="app" href="https://m.search.naver.com/search.naver?query=실시간+라디오"><div class="ico">◖))</div><span>라디오</span></a>
+</section>
+<div class="section-title">편리한 바로가기</div>
+<section class="bottom">
+ <a class="small" href="tel:"><b>☎</b> 전화</a>
+ <a class="small" href="https://map.naver.com/"><b>⌖</b> 지도 검색</a>
+ <a class="small" href="https://weather.naver.com/"><b>☼</b> 날씨</a>
+ <a class="small" href="https://www.google.com/"><b>☆</b> 인터넷</a>
+</section>
+<footer><span>그랑 콜레오스 전용 웹 홈</span><span>주행 중 조작 금지 · 정차 후 사용</span></footer>
+</main>
+<script>
+const clock=document.getElementById('clock'), date=document.getElementById('date');
+function tick(){const n=new Date();clock.textContent=n.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});date.textContent=n.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'});}
+tick();setInterval(tick,1000);
+</script>
+</body></html>
